@@ -4,21 +4,17 @@ pluginManagement {
     repositories {
         gradlePluginPortal {
             content {
-                excludeGroupByRegex("org.apache.*")
-                includeGroupByRegex("com.gradle.*")
+                // includeGroupByRegex("com.gradle.*")
+                // excludeGroupByRegex("org.apache.*")
             }
         }
         mavenCentral {
             content {
-                includeGroupByRegex("org.apache.*")
-                excludeGroupByRegex("com.gradle.*")
+                // includeGroupByRegex("org.apache.*")
+                // excludeGroupByRegex("com.gradle.*")
             }
         }
     }
-}
-
-plugins {
-    // id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 @Suppress("UnstableApiUsage")

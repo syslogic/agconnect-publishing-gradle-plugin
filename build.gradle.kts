@@ -1,20 +1,20 @@
 // :build-logic
 plugins {
-    alias(buildSrc.plugins.maven.publish)
     alias(buildSrc.plugins.gradle.plugin)
     alias(buildSrc.plugins.gradle.publish)
+    alias(buildSrc.plugins.maven.publish)
 }
+val pluginId: String = buildSrc.versions.plugin.id.get()
 
-val pluginId: String by extra(buildSrc.versions.plugin.id.get())
-val pluginCls: String by extra(buildSrc.versions.plugin.cls.get())
-val pluginName: String by extra(buildSrc.versions.plugin.name.get())
-val pluginDesc: String by extra(buildSrc.versions.plugin.desc.get())
-val pluginGroup: String by extra(buildSrc.versions.plugin.group.get())
-val pluginVersion: String by extra(buildSrc.versions.plugin.version.get())
-val pluginIdentifier: String by extra(buildSrc.versions.plugin.identifier.get())
-val githubHandle: String by extra(buildSrc.versions.github.handle.get())
-val githubEmail: String by extra(buildSrc.versions.github.email.get())
-val githubDev: String by extra(buildSrc.versions.github.dev.get())
+val pluginCls: String = buildSrc.versions.plugin.cls.get()
+val pluginName: String = buildSrc.versions.plugin.name.get()
+val pluginDesc: String = buildSrc.versions.plugin.desc.get()
+val pluginGroup: String = buildSrc.versions.plugin.group.get()
+val pluginVersion: String = buildSrc.versions.plugin.version.get()
+val pluginIdentifier: String = buildSrc.versions.plugin.identifier.get()
+val githubHandle: String = buildSrc.versions.github.handle.get()
+val githubEmail: String = buildSrc.versions.github.email.get()
+val githubDev: String = buildSrc.versions.github.dev.get()
 
 gradlePlugin {
     plugins {
@@ -38,7 +38,7 @@ dependencies {
 
     testImplementation(dependencyNotation = buildSrc.junit)
     testImplementation(dependencyNotation = gradleTestKit())
-    testImplementation(dependencyNotation = buildSrc.annotations)
+    // testImplementation(dependencyNotation = buildSrc.annotations)
     testImplementation(dependencyNotation = project)
 }
 
@@ -52,15 +52,17 @@ tasks.withType<Jar>().configureEach {
 }
 
 // Gradle 9.0 deprecation fix
-val implCls: Configuration by configurations.creating {
+val implCls: Configuration = configurations.create("implCls") {
     extendsFrom(configurations.getByName("implementation"))
     isCanBeResolved = true
 }
 
-val javadocs by tasks.registering(Javadoc::class) {
+val javadocs = tasks.register("javadocs", Javadoc::class) {
+    title = "$pluginName $pluginVersion API"
+    description = "It generates Javadoc"
     group = "documentation"
     destinationDir = project.file("build/outputs/javadoc")
-    title = "$pluginName $pluginVersion API"
+
     classpath += implCls.asFileTree.filter {it.extension == "jar" }
     source = sourceSets.main.get().allJava
     isFailOnError = false
@@ -72,13 +74,15 @@ val javadocs by tasks.registering(Javadoc::class) {
     }
 }
 
-val javadocJar by tasks.registering(Jar::class) {
+val javadocJar = tasks.register("javadocJar", Jar::class) {
+    description = ""
     archiveClassifier.set("javadoc")
     from(rootProject.file("build/javadoc"))
     dependsOn(javadocs)
 }
 
-val sourcesJar by tasks.registering(Jar::class) {
+val sourcesJar = tasks.register("sourcesJar", Jar::class) {
+    description = ""
     archiveClassifier.set("sources")
     from(sourceSets.main.get().java.srcDirs)
 }

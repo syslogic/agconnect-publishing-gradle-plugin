@@ -297,6 +297,7 @@ abstract public class UploadPackageTask extends BaseTask {
                 this.stdErr("> HTTP " + statusCode + " " + response.getStatusLine().getReasonPhrase());
             }
         } catch(Exception e) {
+            assert e.getMessage() != null;
             this.stdErr(e.getMessage());
         }
     }
@@ -305,7 +306,7 @@ abstract public class UploadPackageTask extends BaseTask {
     @Input
     @NotNull
     String getUploadFileName() {
-        String baseName = String.valueOf(getProject().getProperties().get("archivesBaseName"));
+        String baseName = String.valueOf(getProject().findProperty("archivesBaseName"));
         String flavor = getProductFlavor().get();
         String buildType = getBuildType().get();
         String suffix = getArtifactType().get().toLowerCase(Locale.ROOT);
@@ -333,7 +334,7 @@ abstract public class UploadPackageTask extends BaseTask {
                 variant + File.separator
         );
         if (new File(output).exists()) {
-            String baseName = String.valueOf(getProject().getProperties().get("archivesBaseName"));
+            String baseName = String.valueOf(getProject().findProperty("archivesBaseName"));
             String fileName = output.concat(baseName + "-" + buildType + "." + suffix);
             if (new File(fileName).exists()) {
                 return fileName;
