@@ -11,6 +11,7 @@ import org.gradle.api.Project;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -64,6 +65,7 @@ class PublishingPlugin implements Plugin<Project> {
             String[] productFlavors = getProductFlavors(project);
             String taskName;
 
+            assert extension != null;
             if (extension.getLogHttp()) {logHttp = extension.getLogHttp();}
             if (extension.getVerbose()) {verbose = extension.getVerbose();}
 
@@ -385,7 +387,7 @@ class PublishingPlugin implements Plugin<Project> {
         return items.toArray(new String[0]);
     }
 
-    String[] getVariants(@NotNull String[] productFlavors, @NotNull String[] buildTypes) {
+    String[] getVariants(@NotNull String @NotNull [] productFlavors, @NotNull String[] buildTypes) {
         if (productFlavors.length == 0) {return buildTypes;}
         ArrayList<String> items = new ArrayList<>();
         for (String buildType : buildTypes) {
@@ -397,7 +399,7 @@ class PublishingPlugin implements Plugin<Project> {
     }
 
     @NotNull
-    private String stringArrayToCsv(@NotNull String[] data) {
+    private String stringArrayToCsv(@NotNull String @NotNull [] data) {
         if (data.length == 0) {return "";}
         for(var i = 0; i < data.length; i++) {
             data[i] = data[i].substring(0, 1).toUpperCase() + data[i].substring(1);

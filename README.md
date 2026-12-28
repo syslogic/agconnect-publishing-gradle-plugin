@@ -35,8 +35,8 @@ buildscript {
         maven { url 'https://jitpack.io' }
     }
     dependencies {
-        classpath "com.android.tools.build:gradle:9.0.1"
-        classpath "com.huawei.agconnect:agcp:1.9.5.300"
+        classpath "com.android.tools.build:gradle:9.5.3"
+        classpath "com.huawei.agconnect:agcp:1.9.6.301"
         classpath "io.syslogic:agconnect-publishing-gradle-plugin:1.4.3"
     }
 }

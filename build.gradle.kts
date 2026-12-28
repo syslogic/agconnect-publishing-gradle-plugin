@@ -29,17 +29,17 @@ gradlePlugin {
 
 dependencies {
 
-    api(dependencyNotation = gradleApi())
-    api(dependencyNotation = buildSrc.android.gradle)
+    api(gradleApi())
+    api(buildSrc.android.gradle)
 
-    implementation(dependencyNotation = buildSrc.annotations)
-    implementation(dependencyNotation = buildSrc.bundles.http.components)
-    implementation(dependencyNotation = buildSrc.gson)
+    implementation(buildSrc.annotations)
+    implementation(buildSrc.bundles.http.components)
+    implementation(buildSrc.gson)
 
-    testImplementation(dependencyNotation = buildSrc.junit)
-    testImplementation(dependencyNotation = gradleTestKit())
-    // testImplementation(dependencyNotation = buildSrc.annotations)
-    testImplementation(dependencyNotation = project)
+    testImplementation(buildSrc.junit)
+    testImplementation(gradleTestKit())
+    // testImplementation(buildSrc.annotations)
+    // testImplementation(project)
 }
 
 tasks.withType<Test>().configureEach {

@@ -10,7 +10,7 @@ github_dev        = "Martin Zeitler"
 github_handle     = "syslogic"
 
 plugin_version    = "1.4.4"
-android_gradle    = "9.4.1"
+android_gradle    = "9.5.3"
 gradle_publish    = "2.2.1"
 annotations       = "26.1.0"
 httpcore          = "4.4.16"
