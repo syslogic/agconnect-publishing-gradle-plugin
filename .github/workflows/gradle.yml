@@ -41,13 +41,17 @@ jobs:
         env:
           PLUGIN_NS: 'io/syslogic'
           PLUGIN_NAME: 'agconnect-publishing-gradle-plugin'
+          PLUGIN_ID: 'agconnect.publishing.gradle.plugin'
           GITHUB_ACTOR: ${{ GITHUB.REPOSITORY_OWNER }}
           GITHUB_TOKEN: ${{ SECRETS.GITHUB_TOKEN }}
         run: |
           mkdir build
           chmod +x ./gradlew
           PLUGIN_VERSION=$(cat ./gradle/libs.versions.toml | grep plugin_version | grep -Po '[\d.]+' | head -n1)
-          PACKAGE=https://maven.pkg.github.com/${{ env.GITHUB_ACTOR }}/${{ env.PLUGIN_NAME }}/${{ env.PLUGIN_NS }}/${{ env.PLUGIN_NAME }}/${PLUGIN_VERSION}/${{ env.PLUGIN_NAME }}-${PLUGIN_VERSION}.jar
+          PACKAGE=https://maven.pkg.github.com/${{ env.GITHUB_ACTOR }}/${{ env.PLUGIN_NAME }}/${PLUGIN_VERSION}/${{ env.PLUGIN_ID }}-${PLUGIN_VERSION}.pom
+          # URL=https://maven.pkg.github.com/${{ env.GITHUB_ACTOR }}/${{ env.PLUGIN_NAME }}/${{ env.PLUGIN_NS }}
+          # PACKAGE=$URL/${{ env.PLUGIN_ID }}/${PLUGIN_VERSION}/${{ env.PLUGIN_ID }}-${PLUGIN_VERSION}.jar
+          echo "::notice::Query package: $PACKAGE"
           if wget --user ${{ env.GITHUB_ACTOR }} --password ${{ env.GITHUB_TOKEN }} -q --method=HEAD $PACKAGE; then
               echo "::notice::Version $PLUGIN_VERSION already published."
               echo "PUBLISHED=true" >> "$GITHUB_ENV"

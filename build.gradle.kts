@@ -124,6 +124,7 @@ afterEvaluate {
                 artifactId = pluginIdentifier
                 version = pluginVersion
                 pom {
+                    groupId = pluginGroup
                     name = pluginName
                     description = pluginDesc
                     url = "https://github.com/${githubHandle}/${pluginIdentifier}"
