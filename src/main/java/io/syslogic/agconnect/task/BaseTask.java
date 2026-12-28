@@ -21,6 +21,7 @@ import org.gradle.api.Project;
 import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
 
+import org.gradle.work.DisableCachingByDefault;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
@@ -43,6 +44,7 @@ import io.syslogic.agconnect.model.TokenResponse;
  * Abstract {@link BaseTask}
  * @author Martin Zeitler
  */
+@DisableCachingByDefault
 abstract public class BaseTask extends DefaultTask {
 
     /** Default Constructor */
