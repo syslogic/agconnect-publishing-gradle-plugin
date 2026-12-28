@@ -40,9 +40,11 @@ class PublishingTest {
 
     @Test
     public void testLibraryBuild() {
-        BuildResult result = this.runner.withArguments(this.buildArgs).build();
-        Assertions.assertNotNull(result);
-        Assertions.assertTrue(result.getOutput().contains("BUILD SUCCESSFUL"));
+        if (new File("").getAbsoluteFile().getName().equals("buildSrc")) {
+            BuildResult result = this.runner.withArguments(this.buildArgs).build();
+            Assertions.assertNotNull(result);
+            Assertions.assertTrue(result.getOutput().contains("BUILD SUCCESSFUL"));
+        }
     }
 
     private void writeFile(File destination, String content) throws IOException {

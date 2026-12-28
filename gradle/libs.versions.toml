@@ -33,6 +33,7 @@ android_gradle    = { module = "com.android.tools.build:gradle-api", version.ref
 httpcore          = { module = "org.apache.httpcomponents:httpcore", version.ref = "httpcore" }
 httpclient        = { module = "org.apache.httpcomponents:httpclient", version.ref = "httpclient" }
 httpmime          = { module = "org.apache.httpcomponents:httpmime", version.ref = "httpmime" }
+junit-launcher    = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit" }
 junit             = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 gson              = { module = "com.google.code.gson:gson", version.ref = "gson" }
 

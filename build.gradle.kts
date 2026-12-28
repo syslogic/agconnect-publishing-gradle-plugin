@@ -36,10 +36,10 @@ dependencies {
     implementation(buildSrc.bundles.http.components)
     implementation(buildSrc.gson)
 
+    testRuntimeOnly(buildSrc.junit.launcher)
     testImplementation(buildSrc.junit)
     testImplementation(gradleTestKit())
-    // testImplementation(buildSrc.annotations)
-    // testImplementation(project)
+    testImplementation(project)
 }
 
 tasks.withType<Test>().configureEach {
