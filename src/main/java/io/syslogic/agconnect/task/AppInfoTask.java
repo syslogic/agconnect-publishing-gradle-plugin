@@ -10,6 +10,7 @@ import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.util.EntityUtils;
 
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 
 import io.syslogic.agconnect.constants.ConsoleUrl;
 import io.syslogic.agconnect.constants.EndpointUrl;
@@ -19,6 +20,7 @@ import io.syslogic.agconnect.model.AppInfoResponse;
  * Abstract AppInfo {@link BaseTask}
  * @author Martin Zeitler
  */
+@DisableCachingByDefault
 abstract public class AppInfoTask extends BaseTask {
 
     /**
