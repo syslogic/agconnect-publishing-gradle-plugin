@@ -20,6 +20,7 @@ import org.gradle.api.Project;
 import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -51,6 +52,7 @@ import io.syslogic.agconnect.model.UploadUrlResponse;
  * Abstract Upload Package {@link BaseTask}
  * @author Martin Zeitler
  */
+@DisableCachingByDefault
 abstract public class UploadPackageTask extends BaseTask {
 
     /**

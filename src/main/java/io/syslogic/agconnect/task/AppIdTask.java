@@ -10,6 +10,7 @@ import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.util.EntityUtils;
 
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 
 import io.syslogic.agconnect.constants.EndpointUrl;
 import io.syslogic.agconnect.model.AppIdListResponse;
@@ -19,6 +20,7 @@ import io.syslogic.agconnect.model.AppInfoAppId;
  * Abstract AppId {@link BaseTask}
  * @author Martin Zeitler
  */
+@DisableCachingByDefault
 abstract public class AppIdTask extends BaseTask {
 
     /** The default {@link TaskAction}. */

@@ -9,7 +9,7 @@ github_email      = "syslogic@users.noreply.github.com"
 github_dev        = "Martin Zeitler"
 github_handle     = "syslogic"
 
-plugin_version    = "1.4.4"
+plugin_version    = "1.4.5"
 android_gradle    = "9.5.3"
 gradle_publish    = "2.2.1"
 annotations       = "26.1.0"

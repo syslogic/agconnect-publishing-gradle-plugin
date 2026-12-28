@@ -10,6 +10,7 @@ import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.util.EntityUtils;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 
 import java.nio.charset.StandardCharsets;
 
@@ -22,6 +23,7 @@ import io.syslogic.agconnect.model.AppInfo;
  * @see <a href="https://developer.huawei.com/consumer/en/doc/development/AppGallery-connect-References/agcapi-app-info-update-0000001111685198">Updating App Basic Information</a>
  * @author Martin Zeitler
  */
+@DisableCachingByDefault
 abstract public class AppInfoBasicTask extends BaseTask {
 
     /** The default {@link TaskAction}. */

@@ -10,6 +10,7 @@ import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.util.EntityUtils;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 
 import java.nio.charset.StandardCharsets;
 
@@ -22,6 +23,7 @@ import io.syslogic.agconnect.model.AppInfoLocalization;
  * @see <a href="https://developer.huawei.com/consumer/en/doc/development/AppGallery-connect-References/agcapi-language-info-update-0000001158245057">Updating App Localization Information</a>
  * @author Martin Zeitler
  */
+@DisableCachingByDefault
 abstract public class AppInfoLocalizationTask extends BaseTask {
 
     /** The default {@link TaskAction}. */

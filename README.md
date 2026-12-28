@@ -37,7 +37,7 @@ buildscript {
     dependencies {
         classpath "com.android.tools.build:gradle:9.5.3"
         classpath "com.huawei.agconnect:agcp:1.9.6.301"
-        classpath "io.syslogic:agconnect-publishing-gradle-plugin:1.4.3"
+        classpath "io.syslogic:agconnect-publishing-gradle-plugin:1.4.5"
     }
 }
 ````
@@ -45,7 +45,7 @@ buildscript {
 Or in the version-catalog `gradle/libs.versions.toml`:
 ````toml
 [versions]
-agconnect_publishing_plugin = "1.4.3"
+agconnect_publishing_plugin = "1.4.5"
 
 [plugins]
 agconnect_publishing = { id = "io.syslogic.agconnect.publishing", version.ref = "agconnect_publishing_plugin" }
