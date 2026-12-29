@@ -22,7 +22,6 @@ gson              = "2.15.0"
 [plugins]
 gradle_plugin     = { id = "org.gradle.java-gradle-plugin" }
 gradle_publish    = { id = "com.gradle.plugin-publish", version.ref = "gradle_publish" }
-maven_publish     = { id = "maven-publish" }
 
 # The plugin can be added to other projects alike this:
 # agconnect_publishing = { id = "io.syslogic.agconnect.publishing", version.ref = "plugin_version" }

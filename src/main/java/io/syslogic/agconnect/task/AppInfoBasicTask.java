@@ -71,6 +71,7 @@ abstract public class AppInfoBasicTask extends BaseTask {
                 this.stdErr("HTTP " + statusCode + " " + response.getStatusLine().getReasonPhrase());
             }
         } catch(Exception e) {
+            assert e.getMessage() != null;
             this.stdErr(e.getMessage());
         }
     }

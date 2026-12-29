@@ -60,6 +60,7 @@ abstract public class AppIdTask extends BaseTask {
             }
 
         } catch(Exception e) {
+            assert e.getMessage() != null;
             this.stdErr(e.getMessage());
         }
     }

@@ -31,3 +31,6 @@ dependencyResolutionManagement {
         mavenLocal()
     }
 }
+
+// This only works when publishing locally.
+rootProject.name = "agconnect-publishing-gradle-plugin"

@@ -2,8 +2,8 @@
 plugins {
     alias(buildSrc.plugins.gradle.plugin)
     alias(buildSrc.plugins.gradle.publish)
-    alias(buildSrc.plugins.maven.publish)
 }
+
 val pluginId: String = buildSrc.versions.plugin.id.get()
 
 val pluginCls: String = buildSrc.versions.plugin.cls.get()
@@ -20,9 +20,9 @@ gradlePlugin {
     plugins {
         create("PublishingPlugin") {
             id = pluginId
-            implementationClass = pluginCls
             displayName = pluginName
             description = pluginDesc
+            implementationClass = pluginCls
         }
     }
 }
@@ -39,7 +39,6 @@ dependencies {
     testRuntimeOnly(buildSrc.junit.launcher)
     testImplementation(buildSrc.junit)
     testImplementation(gradleTestKit())
-    testImplementation(project)
 }
 
 tasks.withType<Test>().configureEach {
@@ -59,10 +58,9 @@ val implCls: Configuration = configurations.create("implCls") {
 
 val javadocs = tasks.register("javadocs", Javadoc::class) {
     title = "$pluginName $pluginVersion API"
-    description = "It generates Javadoc"
+    description = "It generates Javadocs"
     group = "documentation"
     destinationDir = project.file("build/outputs/javadoc")
-
     classpath += implCls.asFileTree.filter {it.extension == "jar" }
     source = sourceSets.main.get().allJava
     isFailOnError = false
@@ -75,14 +73,14 @@ val javadocs = tasks.register("javadocs", Javadoc::class) {
 }
 
 val javadocJar = tasks.register("javadocJar", Jar::class) {
-    description = ""
+    description = "It generates Javadoc JAR"
     archiveClassifier.set("javadoc")
     from(rootProject.file("build/javadoc"))
     dependsOn(javadocs)
 }
 
 val sourcesJar = tasks.register("sourcesJar", Jar::class) {
-    description = ""
+    description = "It generates sources JAR"
     archiveClassifier.set("sources")
     from(sourceSets.main.get().java.srcDirs)
 }
@@ -104,47 +102,46 @@ tasks.named("assemble") {
 group = pluginGroup
 version = pluginVersion
 
-afterEvaluate {
-    configure<PublishingExtension> {
-        repositories {
-            maven {
-                name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/${githubHandle}/${pluginIdentifier}")
-                credentials {
-                    username = System.getenv("GITHUB_ACTOR")
-                    password = System.getenv("GITHUB_TOKEN")
-                }
+configure<PublishingExtension> {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/${githubHandle}/${pluginIdentifier}")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
             }
         }
+    }
 
-        publications {
-            register<MavenPublication>("Plugin") {
-                from(components.getByName("java"))
-                groupId = pluginGroup
+    publications {
+        register<MavenPublication>("Plugin") {
+            from(components.getByName("java"))
+            group = pluginGroup
+            artifactId = pluginIdentifier
+            description = pluginDesc
+            pom {
+                name = pluginName
+                group = pluginGroup
                 artifactId = pluginIdentifier
-                version = pluginVersion
-                pom {
-                    groupId = pluginGroup
-                    name = pluginName
-                    description = pluginDesc
-                    url = "https://github.com/${githubHandle}/${pluginIdentifier}"
-                    scm {
-                        connection = "scm:git:git://github.com/${githubHandle}/${pluginIdentifier}.git"
-                        developerConnection = "scm:git:ssh://github.com/${githubHandle}/${pluginIdentifier}.git"
-                        url = "https://github.com/${githubHandle}/${pluginIdentifier}/"
+                description = pluginDesc
+                url = "https://github.com/${githubHandle}/${pluginIdentifier}"
+                scm {
+                    connection = "scm:git:git://github.com/${githubHandle}/${pluginIdentifier}.git"
+                    developerConnection = "scm:git:ssh://github.com/${githubHandle}/${pluginIdentifier}.git"
+                    url = "https://github.com/${githubHandle}/${pluginIdentifier}/"
+                }
+                developers {
+                    developer {
+                        name = githubDev
+                        email = githubEmail
+                        id = githubHandle
                     }
-                    developers {
-                        developer {
-                            name = githubDev
-                            email = githubEmail
-                            id = githubHandle
-                        }
-                    }
-                    licenses {
-                        license {
-                            name = "MIT License"
-                            url = "http://www.opensource.org/licenses/mit-license.php"
-                        }
+                }
+                licenses {
+                    license {
+                        name = "MIT License"
+                        url = "http://www.opensource.org/licenses/mit-license.php"
                     }
                 }
             }
